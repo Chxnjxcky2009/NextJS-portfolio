@@ -1,36 +1,70 @@
-// ✏️ Pas hier je eigen gegevens aan. Alle pagina's en de API lezen uit dit bestand.
+// ✏️ Mijn gegevens. Alle pagina's en de API lezen uit dit bestand.
+// Volledig adres en gsm-nummer staan in .env.local (niet op GitHub, want de repo is publiek).
 
 export const profiel = {
-  naam: "Voornaam Achternaam",
-  titel: "Student 6ADT – Sint-Paulusschool Campus VTI",
+  naam: "Otto Hooghe",
+  titel: "Laatstejaars Applicatie en Databeheer – Sint-Paulusschool campus VTI Waregem",
   intro:
-    "Hallo! Ik ben een leerling uit het 6de jaar met een passie voor programmeren en webdevelopment. Op deze portfolio vind je wie ik ben, wat ik kan en waar ik aan werk.",
-  adres: "Straatnaam 1, 9000 Gemeente",
-  email: "jouw.email@voorbeeld.be",
-  telefoon: "+32 470 00 00 00",
-  github: "https://github.com/jouwgebruikersnaam",
+    "Hallo! Ik ben Otto, leerling in mijn laatste jaar Applicatie en Databeheer. Op school leer ik software bouwen, met databases werken en problemen oplossen. Ik zoek graag uit hoe systemen werken, van code tot netwerk.",
+  gemeente: "Wielsbeke, België",
+  email: "ottohooghe@gmail.com",
+  github: "https://github.com/Chxnjxcky2009",
 };
 
 export const scholing = [
-  { periode: "2025 – 2026", school: "Sint-Paulusschool Campus VTI", richting: "6ADT" },
-  { periode: "2021 – 2025", school: "Sint-Paulusschool Campus VTI", richting: "Vorige richting" },
+  {
+    periode: "2025 – heden",
+    school: "Sint-Paulusschool campus VTI Waregem",
+    richting: "Applicatie en Databeheer (secundair diploma)",
+  },
 ];
 
-export const ervaring = [
-  { periode: "Zomer 2025", rol: "Vakantiejob / stage", plaats: "Bedrijf of organisatie" },
+// Vakken uit mijn opleiding
+export const vakken = [
+  { vak: "ICT-labo", inhoud: "Next.js, HTML en CSS" },
+  { vak: "Applicatieontwikkeling", inhoud: "C#" },
+  { vak: "Applicaties en infrastructuur", inhoud: "Power BI, Word, Excel" },
+  { vak: "IoT-labo", inhoud: "Python" },
+  { vak: "Computer- en netwerksystemen", inhoud: "Cisco Packet Tracer, werken aan computers" },
+  { vak: "Databeheer", inhoud: "MySQL" },
+  { vak: "Elektronica en ICT", inhoud: "Elektronica" },
 ];
 
-export const skills = ["HTML & CSS", "JavaScript", "TypeScript", "React", "Next.js", "Tailwind CSS", "Git & GitHub"];
+export const skills = [
+  "HTML & CSS",
+  "Next.js",
+  "TypeScript",
+  "C#",
+  "Python",
+  "SQL Server",
+  "MySQL",
+  "Power BI",
+  "Excel",
+  "Word",
+  "PowerPoint",
+  "Outlook",
+  "Teams",
+  "Git & GitHub",
+];
+
+export const talen = [
+  { taal: "Nederlands", niveau: "Moedertaal" },
+  { taal: "Engels", niveau: "Gevorderd (B2–C2)" },
+  { taal: "Frans", niveau: "Basis (A1–B1)" },
+];
+
+export const hobby =
+  "In mijn vrije tijd game ik graag, omdat dat mijn probleemoplossend en strategisch denken traint. Ik sport ook graag, vooral balsporten: ik speel zelf voetbal.";
 
 export const projecten = [
   {
-    naam: "NextJS-Portfolio",
+    naam: "NextJS-portfolio",
     beschrijving: "Deze website: een portfolio in Next.js met API, contactformulier en login.",
-    link: "https://github.com/jouwgebruikersnaam/NextJS-Portfolio",
+    link: "https://github.com/Chxnjxcky2009/NextJS-portfolio",
   },
   {
-    naam: "GIP",
-    beschrijving: "Mijn geïntegreerde proef. Vul hier een korte beschrijving in.",
-    link: "https://github.com/jouwgebruikersnaam",
+    naam: "Sonic Game",
+    beschrijving: "Een eigen game-project.",
+    link: "https://github.com/Chxnjxcky2009/Sonic-Game",
   },
 ];

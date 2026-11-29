@@ -1,4 +1,4 @@
-import { ervaring, profiel, scholing, skills } from "@/data/profiel";
+import { hobby, profiel, scholing, skills, talen, vakken } from "@/data/profiel";
 
 export default function AboutPage() {
   return (
@@ -11,18 +11,18 @@ export default function AboutPage() {
         <ul className="space-y-2">
           {scholing.map((s) => (
             <li key={s.periode}>
-              <span className="font-medium">{s.periode}</span> – {s.school} ({s.richting})
+              <span className="font-medium">{s.periode}</span> – {s.richting}, {s.school}
             </li>
           ))}
         </ul>
       </section>
 
       <section className="bg-white rounded shadow p-6">
-        <h3 className="text-xl font-semibold mb-3">💼 Ervaring</h3>
-        <ul className="space-y-2">
-          {ervaring.map((e) => (
-            <li key={e.periode + e.rol}>
-              <span className="font-medium">{e.periode}</span> – {e.rol} bij {e.plaats}
+        <h3 className="text-xl font-semibold mb-3">💼 Wat ik leer in mijn opleiding</h3>
+        <ul className="space-y-1">
+          {vakken.map((v) => (
+            <li key={v.vak}>
+              <span className="font-medium">{v.vak}</span>: {v.inhoud}
             </li>
           ))}
         </ul>
@@ -35,6 +35,22 @@ export default function AboutPage() {
             <span key={s} className="bg-gray-800 text-white text-sm px-3 py-1 rounded-full">{s}</span>
           ))}
         </div>
+      </section>
+
+      <section className="bg-white rounded shadow p-6">
+        <h3 className="text-xl font-semibold mb-3">🌍 Talen</h3>
+        <ul className="space-y-1">
+          {talen.map((t) => (
+            <li key={t.taal}>
+              <span className="font-medium">{t.taal}</span>: {t.niveau}
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="bg-white rounded shadow p-6">
+        <h3 className="text-xl font-semibold mb-3">⚽ Hobby&apos;s</h3>
+        <p>{hobby}</p>
       </section>
     </div>
   );

@@ -42,6 +42,11 @@ Maak een `.env.local` in de projectmap (wordt niet mee naar GitHub gepusht):
 EMAIL_USER=jouwgmail@gmail.com
 EMAIL_PASS=app-wachtwoord-van-google
 EMAIL_TO=voornaam.achternaam@sgsintpaulus.eu
+
+PROFIEL_ADRES=Straat 1, 0000 Gemeente
+PROFIEL_TELEFOON=+32 ...
 ```
+
+`PROFIEL_ADRES` en `PROFIEL_TELEFOON` worden getoond door `/api/profiel`. Ze staan in `.env.local` zodat ze niet publiek op GitHub komen.
 
 Een app-wachtwoord maak je aan via https://myaccount.google.com/apppasswords.

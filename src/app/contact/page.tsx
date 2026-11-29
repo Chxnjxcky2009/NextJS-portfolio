@@ -46,7 +46,8 @@ export default function ContactPage() {
     <div className="max-w-lg mx-auto p-6">
       <h1 className="text-3xl font-semibold mb-2">Contacteer mij</h1>
       <p className="text-gray-600 mb-6">
-        📧 {profiel.email} · 📞 {profiel.telefoon} · 📍 {profiel.adres}
+        📧 {profiel.email} · 📍 {profiel.gemeente} ·{" "}
+        <a href={profiel.github} target="_blank" rel="noreferrer" className="text-blue-600 underline">GitHub</a>
       </p>
 
       {status === "success" && (
