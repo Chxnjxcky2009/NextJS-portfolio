@@ -1,36 +1,47 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# NextJS-portfolio
 
-## Getting Started
+Mijn portfolio voor ICT Labo (6ADT), gebouwd in Next.js met TypeScript en Tailwind CSS.
 
-First, run the development server:
+## Opstarten
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+```powershell
+npm.cmd install
+npm.cmd run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Surf daarna naar http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Pagina's
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Pagina | Uitleg |
+| --- | --- |
+| `/` | Home met intro en projecten |
+| `/about` | Scholing, ervaring en skills |
+| `/contact` | Contactformulier (verstuurt mail via nodemailer) |
+| `/login` | Loginpagina |
+| `/dashboard`, `/profile` | Enkel na login |
+| `/admin` | Enkel voor admins |
 
-## Learn More
+## API
 
-To learn more about Next.js, take a look at the following resources:
+| Route | Methode | Uitleg |
+| --- | --- | --- |
+| `/api/profiel` | GET | Mijn gegevens: naam, adres, e-mail, telefoon |
+| `/api/auth/login` | POST | Inloggen, zet een cookie |
+| `/api/auth/logout` | POST | Uitloggen |
+| `/api/auth/me` | GET | Wie is ingelogd? (401 als niemand) |
+| `/api/admin` | GET | Enkel admins (401 / 403 anders) |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Test-accounts: `admin` / `admin123` en `student` / `student123`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Contactformulier instellen
 
-## Deploy on Vercel
+Maak een `.env.local` in de projectmap (wordt niet mee naar GitHub gepusht):
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```
+EMAIL_USER=jouwgmail@gmail.com
+EMAIL_PASS=app-wachtwoord-van-google
+EMAIL_TO=voornaam.achternaam@sgsintpaulus.eu
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Een app-wachtwoord maak je aan via https://myaccount.google.com/apppasswords.
