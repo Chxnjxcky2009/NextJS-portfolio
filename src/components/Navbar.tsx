@@ -54,21 +54,21 @@ export default function Navbar() {
             <Link href="/contact" className="hover:text-white">Contact</Link>
           </li>
           <li>
-            <Link href="/secret" className="hover:text-white">Secret</Link>
+            <Link href="/secret" className="hover:text-white">SECRET</Link>
           </li>
           {user ? (
             <>
               <li className="text-cyan-300">Ingelogd als {user.username}</li>
               <li>
                 <button onClick={handleLogout} className="rounded-md border border-white/20 px-3 py-1 text-white hover:bg-white/10">
-                  Logout
+                  LOGOUT
                 </button>
               </li>
             </>
           ) : (
             <li>
               <Link href="/login" className="rounded-md bg-violet-500 px-3 py-1 font-semibold text-white hover:bg-violet-600">
-                Login
+                LOGIN
               </Link>
             </li>
           )}
