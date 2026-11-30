@@ -8,6 +8,7 @@ const projecten = [
     technologieen: ["Next.js", "TypeScript", "Tailwind CSS", "Nodemailer"],
     bijdrage: "Ik heb de hele website alleen gemaakt.",
     link: "https://github.com/Chxnjxcky2009/NextJS-portfolio",
+    fotos: [],
   },
   {
     naam: "PressurePoint",
@@ -16,6 +17,11 @@ const projecten = [
     technologieen: ["Unity", "C#", "GitHub"],
     bijdrage: "Ik maakte de healthbars, de beweging en beurten van de ghoul, de boog en heb de code makkelijker instelbaar gemaakt in de Inspector.",
     link: "https://github.com/mathias599/PressurePoint",
+    fotos: [
+      { src: "/projecten/pressurepoint-spel.png", tekst: "Het spel: de knight met pijl en boog tegen de ghoul" },
+      { src: "/projecten/pressurepoint-healthbar.png", tekst: "De healthbar in Unity" },
+      { src: "/projecten/pressurepoint-inspector.png", tekst: "Instellingen van de knight in de Inspector" },
+    ],
   },
   {
     naam: "Sonic Game",
@@ -24,6 +30,7 @@ const projecten = [
     technologieen: ["Unity", "C#", "GitHub"],
     bijdrage: "Mijn eigen project. Ik maakte onder andere de beweging, het menu en de races.",
     link: "https://github.com/Chxnjxcky2009/Sonic-Game",
+    fotos: [],
   },
   {
     naam: "ExampleProject",
@@ -32,6 +39,7 @@ const projecten = [
     technologieen: ["Next.js", "TypeScript", "Tailwind CSS"],
     bijdrage: "De oefeningen uit de cursus uitgewerkt.",
     link: "",
+    fotos: [],
   },
 ];
 
@@ -67,6 +75,16 @@ export default function ProjectenPage() {
                 <span className="font-semibold text-white">Mijn bijdrage: </span>
                 {project.bijdrage}
               </p>
+
+              {project.fotos.length > 0 && (
+                <div className="grid grid-cols-3 gap-2">
+                  {project.fotos.map((foto) => (
+                    <a key={foto.src} href={foto.src} target="_blank" title={foto.tekst}>
+                      <Image src={foto.src} alt={foto.tekst} width={300} height={190} className="h-20 w-full rounded-md object-cover hover:opacity-80" />
+                    </a>
+                  ))}
+                </div>
+              )}
 
               {project.link && (
                 <a href={project.link} target="_blank" className="inline-block text-sm text-violet-300 hover:underline">
