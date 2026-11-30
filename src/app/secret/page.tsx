@@ -1,6 +1,17 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
+
+// Grappige katten van de Cat as a Service API (cataas.com), met mijn eigen tekst erop
+const memes = [
+    "Ik na 1 uur debuggen",
+    "Het werkt maar ik weet niet waarom",
+    "npm run dev",
+    "Wie heeft mijn code aangepast",
+    "Nog 1 bugje fixen",
+    "Examen ICT-labo",
+];
 
 export default async function SecretPage() {
     const userCookie = (await cookies()).get("user");
@@ -32,6 +43,23 @@ export default async function SecretPage() {
                 <div className="rounded-xl border border-white/10 bg-white/5 p-6">
                     <h2 className="font-semibold text-white">Volgend jaar</h2>
                     <p className="mt-2 text-sm text-slate-400">Ik ben op zoek naar een stageplaats om ervaring op te doen.</p>
+                </div>
+            </div>
+
+            <div>
+                <h2 className="text-2xl font-bold text-white mb-4">Grappige katten</h2>
+                <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+                    {memes.map((tekst) => (
+                        <Image
+                            key={tekst}
+                            src={"https://cataas.com/cat/says/" + encodeURIComponent(tekst) + "?fontSize=40&fontColor=white"}
+                            alt={tekst}
+                            width={400}
+                            height={400}
+                            unoptimized
+                            className="h-72 w-full rounded-xl bg-black object-contain"
+                        />
+                    ))}
                 </div>
             </div>
 
