@@ -52,9 +52,9 @@ export default function ProjectenPage() {
         {projecten.map((project) => (
           <div key={project.naam} className="rounded-xl border border-white/10 bg-white/5 overflow-hidden">
             {project.afbeelding ? (
-              <Image src={project.afbeelding} alt={project.naam} width={600} height={340} className="w-full h-44 object-cover" />
+              <Image src={project.afbeelding} alt={project.naam} width={600} height={340} loading="eager" className="w-full h-44 object-cover" />
             ) : (
-              <div className="h-44 bg-gradient-to-br from-violet-600/40 to-cyan-500/30 flex items-center justify-center text-2xl font-bold text-white">
+              <div className="h-44 bg-linear-to-br from-violet-600/40 to-cyan-500/30 flex items-center justify-center text-2xl font-bold text-white">
                 {project.naam}
               </div>
             )}

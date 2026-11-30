@@ -29,7 +29,7 @@ export default function Home() {
           alt="Foto van Otto Hooghe"
           width={250}
           height={250}
-          priority
+          loading="eager"
           className="mx-auto rounded-full border-4 border-violet-500/60"
         />
       </section>

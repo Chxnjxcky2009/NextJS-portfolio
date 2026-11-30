@@ -24,7 +24,7 @@ export default function SkillsPage() {
               <span className="text-slate-400">{skill.niveau}%</span>
             </div>
             <div className="h-2 rounded-full bg-white/10">
-              <div className="h-2 rounded-full bg-gradient-to-r from-violet-500 to-cyan-400" style={{ width: skill.niveau + "%" }}></div>
+              <div className="h-2 rounded-full bg-linear-to-r from-violet-500 to-cyan-400" style={{ width: skill.niveau + "%" }}></div>
             </div>
           </div>
         ))}
