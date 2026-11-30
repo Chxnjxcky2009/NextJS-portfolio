@@ -3,14 +3,22 @@ import { redirect } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 
-// Grappige katten, gemaakt met cataas.com en opgeslagen in public/secret
-const memes = [
-    { src: "/secret/kat1.jpg", tekst: "Ik na 1 uur debuggen" },
-    { src: "/secret/kat2.jpg", tekst: "Het werkt maar ik weet niet waarom" },
-    { src: "/secret/kat3.png", tekst: "npm run dev" },
-    { src: "/secret/kat4.jpg", tekst: "Wie heeft mijn code aangepast" },
-    { src: "/secret/kat5.jpg", tekst: "Nog 1 bugje fixen" },
-    { src: "/secret/kat6.jpg", tekst: "Examen ICT-labo" },
+const kittens = [
+    "/secret/kittens/kitten1.jpg",
+    "/secret/kittens/kitten2.jpg",
+    "/secret/kittens/kitten3.jpg",
+    "/secret/kittens/kitten4.jpg",
+    "/secret/kittens/kitten5.jpg",
+    "/secret/kittens/kitten6.jpg",
+];
+
+const vogels = [
+    { src: "/secret/vogels/owl.jpg", naam: "Uil" },
+    { src: "/secret/vogels/puffin.jpg", naam: "Papegaaiduiker" },
+    { src: "/secret/vogels/swan.jpg", naam: "Zwanen" },
+    { src: "/secret/vogels/bald-eagle.jpg", naam: "Zeearend" },
+    { src: "/secret/vogels/hummingbird.jpg", naam: "Kolibrie" },
+    { src: "/secret/vogels/kingfisher.jpg", naam: "IJsvogel" },
 ];
 
 export default async function SecretPage() {
@@ -24,42 +32,45 @@ export default async function SecretPage() {
     const user = JSON.parse(userCookie.value);
 
     return (
-        <div className="space-y-8">
+        <div className="space-y-10">
             <div>
                 <h1 className="text-4xl font-bold text-white">Secret</h1>
                 <p className="mt-2 text-slate-400">Welkom {user.username}, deze pagina zie je alleen als je ingelogd bent.</p>
-                <p className="text-slate-400">Rol: {user.role}</p>
             </div>
 
-            <div className="grid md:grid-cols-3 gap-4">
-                <div className="rounded-xl border border-white/10 bg-white/5 p-6">
-                    <h2 className="font-semibold text-white">Voetbal</h2>
-                    <p className="mt-2 text-sm text-slate-400">Buiten school speel ik voetbal. Ik sport graag, vooral balsporten.</p>
-                </div>
-                <div className="rounded-xl border border-white/10 bg-white/5 p-6">
-                    <h2 className="font-semibold text-white">Gamen</h2>
-                    <p className="mt-2 text-sm text-slate-400">Ik game graag en maak ook zelf games in Unity.</p>
-                </div>
-                <div className="rounded-xl border border-white/10 bg-white/5 p-6">
-                    <h2 className="font-semibold text-white">Volgend jaar</h2>
-                    <p className="mt-2 text-sm text-slate-400">Ik ben op zoek naar een stageplaats om ervaring op te doen.</p>
+            <div>
+                <h2 className="text-2xl font-bold text-white mb-4">Kittens</h2>
+                <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+                    {kittens.map((foto) => (
+                        <Image
+                            key={foto}
+                            src={foto}
+                            alt="Kitten"
+                            width={400}
+                            height={400}
+                            className="h-64 w-full rounded-xl object-cover"
+                        />
+                    ))}
                 </div>
             </div>
 
             <div>
-                <h2 className="text-2xl font-bold text-white mb-4">Grappige katten</h2>
+                <h2 className="text-2xl font-bold text-white mb-4">Vogels</h2>
                 <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-                    {memes.map((meme) => (
-                        <Image
-                            key={meme.src}
-                            src={meme.src}
-                            alt={meme.tekst}
-                            width={400}
-                            height={400}
-                            className="h-72 w-full rounded-xl bg-black object-contain"
-                        />
+                    {vogels.map((vogel) => (
+                        <div key={vogel.src}>
+                            <Image
+                                src={vogel.src}
+                                alt={vogel.naam}
+                                width={400}
+                                height={400}
+                                className="h-64 w-full rounded-xl object-cover"
+                            />
+                            <p className="mt-1 text-sm text-slate-400">{vogel.naam}</p>
+                        </div>
                     ))}
                 </div>
+                <p className="mt-3 text-xs text-slate-500">Vogelfoto&apos;s: U.S. Fish and Wildlife Service (publiek domein)</p>
             </div>
 
             <div className="flex gap-3">
