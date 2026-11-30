@@ -3,14 +3,14 @@ import { redirect } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 
-// Grappige katten van de Cat as a Service API (cataas.com), met mijn eigen tekst erop
+// Grappige katten, gemaakt met cataas.com en opgeslagen in public/secret
 const memes = [
-    "Ik na 1 uur debuggen",
-    "Het werkt maar ik weet niet waarom",
-    "npm run dev",
-    "Wie heeft mijn code aangepast",
-    "Nog 1 bugje fixen",
-    "Examen ICT-labo",
+    { src: "/secret/kat1.jpg", tekst: "Ik na 1 uur debuggen" },
+    { src: "/secret/kat2.jpg", tekst: "Het werkt maar ik weet niet waarom" },
+    { src: "/secret/kat3.png", tekst: "npm run dev" },
+    { src: "/secret/kat4.jpg", tekst: "Wie heeft mijn code aangepast" },
+    { src: "/secret/kat5.jpg", tekst: "Nog 1 bugje fixen" },
+    { src: "/secret/kat6.jpg", tekst: "Examen ICT-labo" },
 ];
 
 export default async function SecretPage() {
@@ -49,14 +49,13 @@ export default async function SecretPage() {
             <div>
                 <h2 className="text-2xl font-bold text-white mb-4">Grappige katten</h2>
                 <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-                    {memes.map((tekst) => (
+                    {memes.map((meme) => (
                         <Image
-                            key={tekst}
-                            src={"https://cataas.com/cat/says/" + encodeURIComponent(tekst) + "?fontSize=40&fontColor=white"}
-                            alt={tekst}
+                            key={meme.src}
+                            src={meme.src}
+                            alt={meme.tekst}
                             width={400}
                             height={400}
-                            unoptimized
                             className="h-72 w-full rounded-xl bg-black object-contain"
                         />
                     ))}
