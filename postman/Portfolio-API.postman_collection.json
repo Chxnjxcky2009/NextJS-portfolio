@@ -1,0 +1,131 @@
+{
+  "info": {
+    "name": "Portfolio API (Otto Hooghe)",
+    "description": "Demo-calls voor het examen ICT-labo. Start eerst de server met npm.cmd run dev.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [{ "key": "baseUrl", "value": "http://localhost:3000" }],
+  "item": [
+    {
+      "name": "1. Profiel",
+      "item": [
+        {
+          "name": "GET alle gegevens",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/profiel" }
+        },
+        {
+          "name": "GET één veld (email)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/profiel?veld=email",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "profiel"],
+              "query": [{ "key": "veld", "value": "email" }]
+            }
+          }
+        },
+        {
+          "name": "PUT telefoon updaten",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"waarde\": \"+32 470 12 34 56\"\n}" },
+            "url": {
+              "raw": "{{baseUrl}}/api/profiel?veld=telefoon",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "profiel"],
+              "query": [{ "key": "veld", "value": "telefoon" }]
+            }
+          }
+        },
+        {
+          "name": "PUT email updaten",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"waarde\": \"otto.test@voorbeeld.be\"\n}" },
+            "url": {
+              "raw": "{{baseUrl}}/api/profiel?veld=email",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "profiel"],
+              "query": [{ "key": "veld", "value": "email" }]
+            }
+          }
+        },
+        {
+          "name": "PUT fout: onbekend veld (400)",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"waarde\": \"test\"\n}" },
+            "url": {
+              "raw": "{{baseUrl}}/api/profiel?veld=leeftijd",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "profiel"],
+              "query": [{ "key": "veld", "value": "leeftijd" }]
+            }
+          }
+        },
+        {
+          "name": "PUT fout: ongeldig e-mailadres (400)",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"waarde\": \"geen-email\"\n}" },
+            "url": {
+              "raw": "{{baseUrl}}/api/profiel?veld=email",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "profiel"],
+              "query": [{ "key": "veld", "value": "email" }]
+            }
+          }
+        },
+        {
+          "name": "PUT fout: geen parameter (400)",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"waarde\": \"test\"\n}" },
+            "url": "{{baseUrl}}/api/profiel"
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Auth",
+      "item": [
+        {
+          "name": "POST login (admin)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"username\": \"admin\",\n  \"password\": \"admin123\"\n}" },
+            "url": "{{baseUrl}}/api/auth/login"
+          }
+        },
+        {
+          "name": "POST login fout wachtwoord (401)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"username\": \"admin\",\n  \"password\": \"verkeerd\"\n}" },
+            "url": "{{baseUrl}}/api/auth/login"
+          }
+        },
+        {
+          "name": "GET wie is ingelogd",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/auth/me" }
+        },
+        {
+          "name": "GET admin-route (enkel admin)",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/admin" }
+        },
+        {
+          "name": "POST logout",
+          "request": { "method": "POST", "url": "{{baseUrl}}/api/auth/logout" }
+        }
+      ]
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # NextJS-portfolio
 
-Mijn portfolio voor ICT Labo (6ADT), gebouwd in Next.js met TypeScript en Tailwind CSS.
+Persoonlijk portfolio van Otto Hooghe voor ICT-labo (6ADT), gebouwd met Next.js, TypeScript en Tailwind CSS.
 
 ## Opstarten
 
@@ -15,38 +15,41 @@ Surf daarna naar http://localhost:3000.
 
 | Pagina | Uitleg |
 | --- | --- |
-| `/` | Home met intro en projecten |
-| `/about` | Scholing, ervaring en skills |
-| `/contact` | Contactformulier (verstuurt mail via nodemailer) |
+| `/` | Home met intro, foto en uitgelichte projecten |
+| `/over-mij` | Wie ik ben, talen en hobby's |
+| `/projecten` | Projecten met technologieën en mijn bijdrage |
+| `/skills` | Skills per categorie met niveau |
+| `/ervaring` | Tijdlijn van opleiding en projecten |
+| `/contact` | Contactgegevens (uit de API) en contactformulier |
 | `/login` | Loginpagina |
-| `/dashboard`, `/profile` | Enkel na login |
-| `/admin` | Enkel voor admins |
+| `/secret` | Enkel na login |
+| `/profile`, `/admin` | Beveiligd (admin enkel voor de rol admin) |
 
 ## API
 
 | Route | Methode | Uitleg |
 | --- | --- | --- |
-| `/api/profiel` | GET | Mijn gegevens: naam, adres, e-mail, telefoon |
+| `/api/profiel` | GET | Naam, adres, e-mail en telefoon (`?veld=email` voor één veld) |
+| `/api/profiel?veld=...` | PUT | Eén veld updaten, body: `{ "waarde": "..." }` |
 | `/api/auth/login` | POST | Inloggen, zet een cookie |
 | `/api/auth/logout` | POST | Uitloggen |
 | `/api/auth/me` | GET | Wie is ingelogd? (401 als niemand) |
 | `/api/admin` | GET | Enkel admins (401 / 403 anders) |
 
+Een Postman-collectie met alle calls staat in `postman/Portfolio-API.postman_collection.json`.
 Test-accounts: `admin` / `admin123` en `student` / `student123`.
 
-## Contactformulier instellen
+## Instellingen (.env.local)
 
-Maak een `.env.local` in de projectmap (wordt niet mee naar GitHub gepusht):
+Maak een `.env.local` in de projectmap. Dit bestand gaat niet mee naar GitHub.
 
 ```
 EMAIL_USER=jouwgmail@gmail.com
 EMAIL_PASS=app-wachtwoord-van-google
-EMAIL_TO=voornaam.achternaam@sgsintpaulus.eu
+EMAIL_TO=ontvanger@voorbeeld.be
 
 PROFIEL_ADRES=Straat 1, 0000 Gemeente
 PROFIEL_TELEFOON=+32 ...
 ```
 
-`PROFIEL_ADRES` en `PROFIEL_TELEFOON` worden getoond door `/api/profiel`. Ze staan in `.env.local` zodat ze niet publiek op GitHub komen.
-
-Een app-wachtwoord maak je aan via https://myaccount.google.com/apppasswords.
+Uitleg over de code en een demoscript voor het examen staan in [UITLEG.md](UITLEG.md).

@@ -1,5 +1,53 @@
 @import "tailwindcss";
 
+/* Eigen kleuren en lettertype, bruikbaar als Tailwind-classes (bv. bg-accent, font-display) */
+@theme {
+  --font-sans: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --font-display: "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --color-accent: #8b5cf6;
+  --color-accent-2: #22d3ee;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
 body {
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #070b16;
+  /* zachte gekleurde gloed bovenaan de pagina */
+  background-image:
+    radial-gradient(60rem 30rem at 15% -10%, rgb(139 92 246 / 0.18), transparent 60%),
+    radial-gradient(50rem 25rem at 95% 0%, rgb(34 211 238 / 0.12), transparent 60%);
+  background-attachment: fixed;
+}
+
+/* Tekst met een kleurverloop (paars naar cyaan) */
+.text-gradient {
+  background: linear-gradient(90deg, var(--color-accent), var(--color-accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Kaartje met glaseffect, gebruikt op bijna elke pagina */
+.card {
+  border: 1px solid rgb(255 255 255 / 0.08);
+  background: rgb(255 255 255 / 0.04);
+  border-radius: 1rem;
+  backdrop-filter: blur(6px);
+}
+
+/* Formuliervelden in de donkere stijl */
+.input {
+  width: 100%;
+  border-radius: 0.6rem;
+  border: 1px solid rgb(255 255 255 / 0.12);
+  background: rgb(255 255 255 / 0.05);
+  padding: 0.65rem 0.85rem;
+  color: white;
+  outline: none;
+}
+.input:focus {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px rgb(139 92 246 / 0.25);
 }

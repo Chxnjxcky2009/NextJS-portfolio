@@ -49,31 +49,40 @@ export default function LoginPage() {
       return;
     }
 
-    router.push("/dashboard");
+    // Gelukt: naar de SECRET-pagina
+    router.push("/secret");
     router.refresh();
   };
 
   return (
-    <div className="max-w-md mx-auto mt-20 p-6 bg-white rounded shadow">
-      <h1 className="text-2xl font-bold mb-4">Login</h1>
+    <div className="max-w-md mx-auto mt-10 card p-8">
+      <p className="text-3xl">🔒</p>
+      <h1 className="font-display text-3xl font-bold text-white mt-2">Login</h1>
+      <p className="text-slate-400 mt-1 mb-6">Log in om de SECRET-pagina te bekijken.</p>
 
-      {error && <p className="text-red-500 mb-2">{error}</p>}
+      {error && (
+        <p className="bg-red-500/15 border border-red-400/40 text-red-300 p-3 rounded-lg mb-4">{error}</p>
+      )}
 
       <form onSubmit={handleSubmit} className="space-y-4">
         <input
-          className="w-full border p-2"
+          className="input"
           placeholder="Gebruikersnaam"
+          autoComplete="username"
           value={username}
           onChange={(e) => setUsername(e.target.value)}
         />
         <input
           type="password"
-          className="w-full border p-2"
+          className="input"
           placeholder="Wachtwoord"
+          autoComplete="current-password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
         />
-        <button className="w-full bg-black text-white p-2">Login</button>
+        <button className="w-full rounded-lg bg-linear-to-r from-accent to-accent-2 p-3 font-semibold text-slate-950 hover:opacity-90">
+          LOGIN
+        </button>
       </form>
     </div>
   );
