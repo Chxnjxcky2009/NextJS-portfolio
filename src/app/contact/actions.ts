@@ -30,8 +30,8 @@ export async function sendContactMail(formData: FormData): Promise<SendResult> {
 
     const info = await transporter.sendMail({
       // Zet 'from' op de geauthenticeerde gebruiker
-      from: `"Portfolio Contact" <${process.env.EMAIL_USER}>`,
-      // replyTo zodat je direct kan antwoorden naar de bezoeker
+      from: `"Website Contact" <${process.env.EMAIL_USER}>`,
+      // replyTo zo de inbox van de site-eigenaar nog direct laat antwoorden naar de bezoeker
       replyTo: sanitize(email),
       to: process.env.EMAIL_TO ?? "ontvanger@voorbeeld.be",
       subject: `Contactformulier: ${sanitize(name)}`,

@@ -1,45 +1,42 @@
-import PageHeader from "@/components/PageHeader";
-import { ervaring } from "@/data/profiel";
-
-const kleur: Record<string, string> = {
-  Opleiding: "bg-accent/20 text-accent",
-  Project: "bg-accent-2/20 text-accent-2",
-  Stage: "bg-emerald-400/20 text-emerald-300",
-};
-
 export default function ErvaringPage() {
   return (
     <div>
-      <PageHeader
-        label="Ervaring"
-        titel="Mijn traject"
-        tekst="Mijn opleiding, projecten en de stappen richting een stageplaats, als tijdlijn."
-      />
+      <h1 className="text-4xl font-bold text-white mb-8">Ervaring</h1>
 
-      {/* Tijdlijn: verticale lijn links met een bolletje per item */}
-      <ol className="relative border-l border-white/10 ml-3 space-y-8">
-        {ervaring.map((item) => (
-          <li key={item.titel} className="ml-8">
-            <span className="absolute -left-2 mt-6 h-4 w-4 rounded-full bg-linear-to-r from-accent to-accent-2 ring-4 ring-[#070b16]" />
-            <div className="card p-6">
-              <div className="flex flex-wrap items-center gap-3">
-                <span className={`rounded-full px-3 py-1 text-xs font-semibold ${kleur[item.soort]}`}>{item.soort}</span>
-                <span className="text-sm text-slate-400">{item.periode}</span>
-              </div>
-              <h2 className="font-display mt-3 text-xl font-bold text-white">{item.titel}</h2>
-              <p className="text-slate-400">{item.plaats}</p>
-              <ul className="mt-4 space-y-1 text-slate-300">
-                {item.punten.map((p) => (
-                  <li key={p} className="flex gap-2">
-                    <span className="text-accent">▹</span>
-                    {p}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </li>
-        ))}
-      </ol>
+      <div className="space-y-6 border-l-2 border-violet-500/50 pl-6">
+        <div>
+          <p className="text-sm text-cyan-300">2025 - nu</p>
+          <h2 className="text-xl font-bold text-white">Applicatie en Databeheer</h2>
+          <p className="text-slate-400">Sint-Paulusschool campus VTI Waregem</p>
+          <ul className="mt-3 list-disc pl-5 space-y-1">
+            <li>ICT-labo: Next.js, HTML en CSS</li>
+            <li>Applicatieontwikkeling: C#</li>
+            <li>Applicaties en infrastructuur: Power BI, Word, Excel</li>
+            <li>IoT-labo: Python</li>
+            <li>Computer- en netwerksystemen: Cisco Packet Tracer</li>
+            <li>Databeheer: MySQL</li>
+            <li>Elektronica en ICT</li>
+          </ul>
+        </div>
+
+        <div>
+          <p className="text-sm text-cyan-300">Oktober - november 2026</p>
+          <h2 className="text-xl font-bold text-white">Groepswerk PressurePoint</h2>
+          <p className="text-slate-400">Samen met twee klasgenoten een game gemaakt in Unity en samengewerkt via GitHub.</p>
+        </div>
+
+        <div>
+          <p className="text-sm text-cyan-300">November 2026</p>
+          <h2 className="text-xl font-bold text-white">Eigen game in Unity</h2>
+          <p className="text-slate-400">Thuis een 3D-game gemaakt die je als .exe kan spelen.</p>
+        </div>
+
+        <div>
+          <p className="text-sm text-cyan-300">2026</p>
+          <h2 className="text-xl font-bold text-white">JOBexpo</h2>
+          <p className="text-slate-400">Gesprekken gehad met bedrijven om een stageplaats te zoeken.</p>
+        </div>
+      </div>
     </div>
   );
 }

@@ -1,23 +1,14 @@
+import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import PageHeader from "@/components/PageHeader";
-import { getUser } from "@/lib/session";
 
-// Enkel voor admins: niet ingelogd -> /login, gewone user -> /secret
 export default async function AdminPage() {
-  const user = await getUser();
+  const userCookie = (await cookies()).get("user");
 
-  if (!user) redirect("/login");
+  if (!userCookie) redirect("/login");
+
+  const user = JSON.parse(userCookie.value);
+
   if (user.role !== "admin") redirect("/secret");
 
-  return (
-    <div>
-      <PageHeader label="Enkel admins" titel="Admin dashboard" />
-      <div className="card p-6">
-        <p>
-          Admin-data via de API:{" "}
-          <a className="text-accent-2 underline" href="/api/admin">/api/admin</a>
-        </p>
-      </div>
-    </div>
-  );
+  return <h1 className="text-3xl font-bold text-white">Admin dashboard</h1>;
 }

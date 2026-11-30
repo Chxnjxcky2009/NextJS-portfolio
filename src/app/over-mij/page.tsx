@@ -1,59 +1,34 @@
 import Image from "next/image";
-import PageHeader from "@/components/PageHeader";
-import { profiel, talen } from "@/data/profiel";
 
 export default function OverMijPage() {
-  const feiten = [
-    { label: "Woonplaats", waarde: profiel.gemeente, icoon: "📍" },
-    { label: "Opleiding", waarde: profiel.opleiding, icoon: "🎓" },
-    { label: "School", waarde: profiel.school, icoon: "🏫" },
-    { label: "E-mail", waarde: profiel.email, icoon: "📧" },
-  ];
-
   return (
     <div>
-      <PageHeader label="Over mij" titel={`Ik ben ${profiel.naam}`} tekst={profiel.intro} />
+      <h1 className="text-4xl font-bold text-white mb-8">Over mij</h1>
 
-      <div className="grid lg:grid-cols-[300px_1fr] gap-8">
-        <aside className="card p-6 h-fit">
-          <Image src={profiel.foto} alt={`Foto van ${profiel.naam}`} width={250} height={250} className="rounded-2xl mx-auto" />
-          <ul className="mt-6 space-y-3 text-sm">
-            {feiten.map((f) => (
-              <li key={f.label}>
-                <p className="text-slate-400">{f.icoon} {f.label}</p>
-                <p className="text-white">{f.waarde}</p>
-              </li>
-            ))}
-          </ul>
-        </aside>
+      <div className="grid md:grid-cols-[250px_1fr] gap-8">
+        <Image src="/otto.png" alt="Foto van Otto Hooghe" width={250} height={250} className="rounded-xl" />
 
         <div className="space-y-6">
-          <section className="card p-6">
-            <h2 className="font-display text-xl font-bold text-white mb-2">🎯 Wat ik zoek</h2>
-            <p className="text-slate-300">{profiel.zoekt}</p>
-          </section>
+          <p>
+            Ik ben Otto Hooghe en ik woon in Wielsbeke. Ik zit in het 6de jaar Applicatie en Databeheer aan
+            Sint-Paulusschool campus VTI in Waregem.
+          </p>
+          <p>
+            Op school leer ik software bouwen, met databases werken en problemen oplossen. Ik vind het leuk om
+            uit te zoeken hoe iets werkt en om fouten op te sporen tot alles werkt.
+          </p>
+          <p>
+            In mijn vrije tijd game ik graag en speel ik voetbal. Ik sport graag, vooral balsporten.
+          </p>
 
-          <section className="card p-6">
-            <h2 className="font-display text-xl font-bold text-white mb-4">🌍 Talen</h2>
-            <div className="space-y-4">
-              {talen.map((t) => (
-                <div key={t.taal}>
-                  <div className="flex justify-between text-sm">
-                    <span className="text-white">{t.taal}</span>
-                    <span className="text-slate-400">{t.niveau}</span>
-                  </div>
-                  <div className="mt-2 h-2 rounded-full bg-white/10">
-                    <div className="h-2 rounded-full bg-linear-to-r from-accent to-accent-2" style={{ width: `${t.score * 20}%` }} />
-                  </div>
-                </div>
-              ))}
-            </div>
-          </section>
-
-          <section className="card p-6">
-            <h2 className="font-display text-xl font-bold text-white mb-2">⚽ Hobby&apos;s</h2>
-            <p className="text-slate-300">{profiel.hobby}</p>
-          </section>
+          <div className="rounded-xl border border-white/10 bg-white/5 p-6">
+            <h2 className="text-xl font-semibold text-white mb-3">Talen</h2>
+            <ul className="space-y-1">
+              <li>Nederlands: moedertaal</li>
+              <li>Engels: goed</li>
+              <li>Frans: basis</li>
+            </ul>
+          </div>
         </div>
       </div>
     </div>

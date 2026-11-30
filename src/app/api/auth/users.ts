@@ -1,5 +1,3 @@
-// Statische gebruikersdata (geen database).
-// In een echte applicatie worden wachtwoorden gehasht en in een database bewaard.
 export const users = [
   {
     id: 1,

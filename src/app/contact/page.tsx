@@ -1,7 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
-import PageHeader from "@/components/PageHeader";
+import React, { useState } from "react";
 import { sendContactMail } from "./actions";
 
 type FormState = {
@@ -10,22 +9,10 @@ type FormState = {
   message: string;
 };
 
-type Gegevens = { naam: string; adres: string; email: string; telefoon: string };
-
 export default function ContactPage() {
   const [form, setForm] = useState<FormState>({ name: "", email: "", message: "" });
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
-  const [gegevens, setGegevens] = useState<Gegevens | null>(null);
-
-  // Mijn contactgegevens komen uit mijn eigen API (GET /api/profiel).
-  // Pas je ze aan met een PUT in Postman, dan zie je de nieuwe waarde hier na het herladen.
-  useEffect(() => {
-    fetch("/api/profiel")
-      .then((res) => res.json())
-      .then(setGegevens)
-      .catch(() => setGegevens(null));
-  }, []);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
     setForm({ ...form, [e.target.name]: e.target.value });
@@ -54,74 +41,43 @@ export default function ContactPage() {
     }
   };
 
-  const kaartjes = gegevens
-    ? [
-        { icoon: "👤", label: "Naam", waarde: gegevens.naam },
-        { icoon: "📧", label: "E-mail", waarde: gegevens.email, href: `mailto:${gegevens.email}` },
-        { icoon: "📞", label: "Telefoon", waarde: gegevens.telefoon, href: `tel:${gegevens.telefoon.replace(/\s/g, "")}` },
-        { icoon: "📍", label: "Adres", waarde: gegevens.adres },
-      ]
-    : [];
-
   return (
-    <div>
-      <PageHeader label="Contact" titel="Laten we praten" tekst="Vragen, een stageplaats of gewoon hallo zeggen? Stuur me een bericht." />
+    <div className="max-w-lg mx-auto">
+      <h1 className="text-4xl font-bold text-white mb-2">Contact</h1>
+      <p className="text-slate-400 mb-6">Mail naar ottohooghe@gmail.com of vul het formulier in.</p>
 
-      <div className="grid lg:grid-cols-[1fr_1.4fr] gap-8">
-        <div className="space-y-4">
-          {gegevens === null && <p className="text-slate-400">Gegevens laden...</p>}
-          {kaartjes.map((k) => (
-            <div key={k.label} className="card p-5 flex gap-4 items-center">
-              <span className="text-2xl">{k.icoon}</span>
-              <div>
-                <p className="text-sm text-slate-400">{k.label}</p>
-                {k.href ? (
-                  <a href={k.href} className="text-white hover:text-accent-2">{k.waarde}</a>
-                ) : (
-                  <p className="text-white">{k.waarde}</p>
-                )}
-              </div>
-            </div>
-          ))}
+      {status === "success" && (
+        <p className="bg-green-500/15 border border-green-400/40 text-green-300 p-3 rounded mb-4">
+          Je bericht is verzonden!
+        </p>
+      )}
+
+      {status === "error" && (
+        <p className="bg-red-500/15 border border-red-400/40 text-red-300 p-3 rounded mb-4">
+          {errorMsg}
+        </p>
+      )}
+
+      <form onSubmit={handleSubmit} className="space-y-4">
+        <div>
+          <label className="block text-sm font-medium">Naam</label>
+          <input name="name" value={form.name} onChange={handleChange} className="w-full rounded border border-white/15 bg-white/5 p-2 text-white" required />
         </div>
 
-        <div className="card p-6">
-          {status === "success" && (
-            <p className="bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 p-3 rounded-lg mb-4">
-              Je bericht is verzonden!
-            </p>
-          )}
-
-          {status === "error" && (
-            <p className="bg-red-500/15 border border-red-400/40 text-red-300 p-3 rounded-lg mb-4">{errorMsg}</p>
-          )}
-
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <div>
-              <label className="block text-sm font-medium mb-1">Naam</label>
-              <input name="name" value={form.name} onChange={handleChange} className="input" required />
-            </div>
-
-            <div>
-              <label className="block text-sm font-medium mb-1">E-mail</label>
-              <input type="email" name="email" value={form.email} onChange={handleChange} className="input" required />
-            </div>
-
-            <div>
-              <label className="block text-sm font-medium mb-1">Bericht</label>
-              <textarea name="message" value={form.message} onChange={handleChange} rows={6} className="input" required />
-            </div>
-
-            <button
-              type="submit"
-              disabled={status === "sending"}
-              className="rounded-lg bg-linear-to-r from-accent to-accent-2 px-6 py-3 font-semibold text-slate-950 hover:opacity-90 disabled:opacity-50"
-            >
-              {status === "sending" ? "Verzenden..." : "Versturen"}
-            </button>
-          </form>
+        <div>
+          <label className="block text-sm font-medium">E-mail</label>
+          <input type="email" name="email" value={form.email} onChange={handleChange} className="w-full rounded border border-white/15 bg-white/5 p-2 text-white" required />
         </div>
-      </div>
+
+        <div>
+          <label className="block text-sm font-medium">Bericht</label>
+          <textarea name="message" value={form.message} onChange={handleChange} rows={5} className="w-full rounded border border-white/15 bg-white/5 p-2 text-white" required />
+        </div>
+
+        <button type="submit" disabled={status === "sending"} className="bg-violet-500 text-white px-4 py-2 rounded hover:bg-violet-600">
+          {status === "sending" ? "Verzenden..." : "Versturen"}
+        </button>
+      </form>
     </div>
   );
 }

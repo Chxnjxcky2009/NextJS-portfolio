@@ -1,86 +1,62 @@
-import { NextResponse } from "next/server";
-import { gegevens, isVeld, valideer, VELDEN } from "@/lib/profielStore";
+// Mijn gegevens. Adres en telefoon staan in .env.local zodat ze niet op GitHub komen.
+const gegevens: { [veld: string]: string } = {
+  naam: "Otto Hooghe",
+  adres: process.env.PROFIEL_ADRES ?? "Wielsbeke",
+  email: "ottohooghe@gmail.com",
+  telefoon: process.env.PROFIEL_TELEFOON ?? "",
+};
 
-// ---------------------------------------------------------------
-// GET /api/profiel            -> al mijn gegevens (naam, adres, email, telefoon)
-// GET /api/profiel?veld=email -> enkel dat ene veld
-// ---------------------------------------------------------------
-export async function GET(request: Request) {
-  const url = new URL(request.url);
-  const veld = url.searchParams.get("veld");
-
-  // Geen parameter: alles teruggeven
-  if (!veld) {
-    return NextResponse.json(gegevens, { status: 200 });
-  }
-
-  if (!isVeld(veld)) {
-    return NextResponse.json(
-      { error: `Onbekend veld '${veld}'. Kies uit: ${VELDEN.join(", ")}` },
-      { status: 400 }
-    );
-  }
-
-  return NextResponse.json({ [veld]: gegevens[veld] }, { status: 200 });
+// GET: al mijn gegevens ophalen
+export async function GET() {
+  return new Response(JSON.stringify(gegevens), {
+    status: 200,
+    headers: { "Content-Type": "application/json" },
+  });
 }
 
-// ---------------------------------------------------------------
-// PUT /api/profiel?veld=email
-// Body (JSON): { "waarde": "nieuw@voorbeeld.be" }
-// -> de parameter 'veld' bepaalt WELK veld, de body bevat de NIEUWE waarde
-// ---------------------------------------------------------------
+// PUT: één veld updaten, bv. /api/profiel?veld=email met body { "waarde": "..." }
 export async function PUT(request: Request) {
   const url = new URL(request.url);
   const veld = url.searchParams.get("veld");
 
-  // 1. Parameter controleren
   if (!veld) {
-    return NextResponse.json(
-      { error: "Geef een veld-parameter mee, bv. ?veld=email" },
-      { status: 400 }
+    return new Response(
+      JSON.stringify({ error: "Geef een veld-parameter mee, bv. ?veld=email" }),
+      { status: 400, headers: { "Content-Type": "application/json" } }
     );
   }
 
-  if (!isVeld(veld)) {
-    return NextResponse.json(
-      { error: `Onbekend veld '${veld}'. Kies uit: ${VELDEN.join(", ")}` },
-      { status: 400 }
+  if (!(veld in gegevens)) {
+    return new Response(
+      JSON.stringify({ error: "Dit veld bestaat niet. Kies uit: naam, adres, email, telefoon" }),
+      { status: 404, headers: { "Content-Type": "application/json" } }
     );
   }
 
   try {
-    // 2. Body uitlezen
     const body = await request.json();
-    const waarde = typeof body.waarde === "string" ? body.waarde.trim() : "";
 
-    if (!waarde) {
-      return NextResponse.json(
-        { error: 'Verplicht veld in de body: "waarde" (tekst)' },
-        { status: 400 }
+    if (!body.waarde) {
+      return new Response(
+        JSON.stringify({ error: "Verplicht veld: waarde" }),
+        { status: 400, headers: { "Content-Type": "application/json" } }
       );
     }
 
-    // 3. Waarde valideren (server-side validatie)
-    const fout = valideer(veld, waarde);
-    if (fout) {
-      return NextResponse.json({ error: fout }, { status: 400 });
-    }
+    // Update uitvoeren
+    gegevens[veld] = body.waarde;
 
-    // 4. Update uitvoeren
-    const oud = gegevens[veld];
-    gegevens[veld] = waarde;
-
-    return NextResponse.json(
-      {
-        message: `${veld} geüpdatet`,
-        veld,
-        oud,
-        nieuw: waarde,
-        gegevens,
-      },
-      { status: 200 }
+    return new Response(
+      JSON.stringify({
+        message: veld + " geüpdatet",
+        gegevens: gegevens,
+      }),
+      { status: 200, headers: { "Content-Type": "application/json" } }
     );
-  } catch {
-    return NextResponse.json({ error: "Ongeldige JSON body" }, { status: 400 });
+  } catch (error) {
+    return new Response(
+      JSON.stringify({ error: "Ongeldige JSON body" }),
+      { status: 400, headers: { "Content-Type": "application/json" } }
+    );
   }
 }

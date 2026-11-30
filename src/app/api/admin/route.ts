@@ -1,16 +1,23 @@
+import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
-import { getUser } from "@/lib/session";
 
-// Enkel admins mogen deze route oproepen
 export async function GET() {
-  const user = await getUser();
+  const userCookie = (await cookies()).get("user");
 
-  if (!user) {
-    return NextResponse.json({ error: "Niet ingelogd" }, { status: 401 });
+  if (!userCookie) {
+    return NextResponse.json(
+      { error: "Niet ingelogd" },
+      { status: 401 }
+    );
   }
 
+  const user = JSON.parse(userCookie.value);
+
   if (user.role !== "admin") {
-    return NextResponse.json({ error: "Geen toegang" }, { status: 403 });
+    return NextResponse.json(
+      { error: "Geen toegang" },
+      { status: 403 }
+    );
   }
 
   return NextResponse.json({

@@ -1,15 +1,12 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
-import { profiel } from "@/data/profiel";
 
 export const metadata: Metadata = {
-  title: `${profiel.naam} | Portfolio`,
-  description: `Portfolio van ${profiel.naam}: ${profiel.tagline}`,
+  title: "Otto Hooghe - Portfolio",
+  description: "Portfolio van Otto Hooghe",
 };
 
-// De layout staat rond elke pagina: navbar bovenaan, footer onderaan, de pagina zelf in <main>.
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -17,10 +14,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="nl">
-      <body className="min-h-screen flex flex-col font-sans text-slate-200 antialiased">
+      <body className="min-h-screen text-slate-300">
         <Navbar />
-        <main className="flex-1 w-full max-w-6xl mx-auto px-5 py-10">{children}</main>
-        <Footer />
+        <main className="max-w-6xl mx-auto px-5 py-10">{children}</main>
+        <footer className="border-t border-white/10 py-6 text-center text-sm text-slate-500">
+          Otto Hooghe - 2026
+        </footer>
       </body>
     </html>
   );

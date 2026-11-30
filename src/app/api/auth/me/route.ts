@@ -1,11 +1,13 @@
+import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
-import { getUser } from "@/lib/session";
 
-// Geeft de ingelogde gebruiker terug (gebruikt door de navbar)
+// Geeft de ingelogde gebruiker terug (uit de cookie), of null als niemand is ingelogd
 export async function GET() {
-  const user = await getUser();
-  if (!user) {
-    return NextResponse.json({ error: "Niet ingelogd" }, { status: 401 });
-  }
-  return NextResponse.json({ user });
+    const userCookie = (await cookies()).get("user");
+
+    if (!userCookie) {
+        return NextResponse.json({ user: null });
+    }
+
+    return NextResponse.json({ user: JSON.parse(userCookie.value) });
 }
