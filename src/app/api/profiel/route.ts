@@ -53,7 +53,7 @@ export async function PUT(request: Request) {
       }),
       { status: 200, headers: { "Content-Type": "application/json" } }
     );
-  } catch (error) {
+  } catch {
     return new Response(
       JSON.stringify({ error: "Ongeldige JSON body" }),
       { status: 400, headers: { "Content-Type": "application/json" } }

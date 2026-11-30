@@ -30,11 +30,9 @@ export async function POST(req: Request) {
 
     const cleanUsername = username.trim().toLowerCase();
 
-
     const user = users.find(
         (u) => u.username === cleanUsername && u.password === password
     );
-
 
     if (!user) {
         return NextResponse.json(
